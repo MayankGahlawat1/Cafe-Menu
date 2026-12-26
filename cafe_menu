@@ -1,0 +1,96 @@
+
+# Cafe Billing System
+
+menu = {
+    "coffee": 30,
+    "burger": 50,
+    "pizza": 120,
+    "frooti": 10
+}
+
+order = {}
+subtotal = 0
+
+print("=" * 40)
+print("          WELCOME TO OUR CAFE")
+print("=" * 40)
+
+# Display Menu
+print("\n----------- MENU CARD -----------")
+
+for item, price in menu.items():
+    print(f"{item.capitalize():<15} Rs. {price:>5}")
+
+print("-" * 33)
+
+
+# Taking Order
+
+n = int(input("\nHow many different items do you want? "))
+
+for i in range(n):
+
+    while True:
+
+        item = input(f"\nEnter item {i+1}: ").strip().lower()
+
+        if item in menu:
+            break
+
+        else:
+            print("Sorry! Item not available. Please enter again.")
+
+    while True:
+
+        try:
+            quantity = int(input("Enter quantity: "))
+
+            if quantity <= 0:
+                print("Quantity must be greater than 0.")
+            else:
+                break
+
+        except ValueError:
+            print("Please enter a valid number.")
+
+    order[item] = order.get(item, 0) + quantity
+
+    print(f"{quantity} x {item.capitalize()} added to order.")
+
+
+# Generating Bill
+print("\n")
+print("=" * 45)
+print("                 CAFE BILL")
+print("=" * 45)
+
+print(f"{'Item':<12}{'Price':>8}{'Qty':>8}{'Amount':>12}")
+print("-" * 45)
+
+for item, quantity in order.items():
+
+    price = menu[item]
+    total = price * quantity
+    subtotal += total
+
+    print(
+        f"{item.capitalize():<12}"
+        f"{price:>8}"
+        f"{quantity:>8}"
+        f"{total:>12}"
+    )
+
+print("-" * 45)
+
+gst = subtotal * 0.18
+grand_total = subtotal + gst
+
+print(f"{'Subtotal':<28} Rs. {subtotal:>10.2f}")
+print(f"{'GST (18%)':<28} Rs. {gst:>10.2f}")
+
+print("-" * 45)
+print(f"{'Grand Total':<28} Rs. {grand_total:>10.2f}")
+
+print("=" * 45)
+print("       THANK YOU! VISIT AGAIN")
+print("=" * 45)
